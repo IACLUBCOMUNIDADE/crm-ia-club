@@ -1,3 +1,6 @@
+> ## ⚠️ Versão de julho de 2026: não instale nem atualize
+> **Aviso de 02/12/2026.** Este documento faz parte da cópia antiga, que não tem as correções de segurança mais recentes. **Não siga os comandos abaixo.** Leia o [COMECE-AQUI.md](../../COMECE-AQUI.md). O texto original foi mantido apenas como referência.
+
 # DeskcommCRM self-hosted — instalação em VPS (com agente de IA)
 
 > Sistema operacional de vendas open source com agente SDR de IA integrado

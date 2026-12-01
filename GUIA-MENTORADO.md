@@ -4,7 +4,7 @@
 
 ## O que fazer agora
 1. Escreva as etapas da sua venda e o próximo passo de cada uma.
-2. Compare planilha, CRM pronto e CRM instalável no [COMECE-AQUI.md](COMECE-AQUI.md).
+2. Compare planilha, CRM pronto e CRM instalável no [COMECE-AQUI.md](COMECE-AQUI.md). Veja também os guias da [HubSpot](GUIA-HUBSPOT.md) e da [API oficial](GUIA-API-OFICIAL.md).
 3. Use o [prompt de decisão](PROMPT-CLAUDE-CODE.md) para comparar as opções. Ele não instala nada.
 4. Teste a opção escolhida com dados fictícios.
 5. Só depois importe cinco contatos reais, se houver motivo para usá-los, e confira os campos.

@@ -5,6 +5,10 @@ last_review: 2026-05-04
 owner: Rafael Melgaço
 ---
 
+> ## ⚠️ Versão de julho de 2026: não instale nem atualize
+> **Aviso de 02/12/2026.** Este documento faz parte da cópia antiga, que não tem as correções de segurança mais recentes. **Não siga os comandos abaixo.** Leia o [COMECE-AQUI.md](../../COMECE-AQUI.md). O texto original foi mantido apenas como referência.
+
+
 # Runbook — WAHA em produção (VPS Hostgator)
 
 > Guia passo-a-passo pra subir, operar e recuperar a instância WAHA Plus em produção sobre VPS Hostgator. Hostgator é parceiro comercial; este runbook substitui qualquer doc histórico que mencionasse Hetzner.

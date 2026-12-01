@@ -1,7 +1,9 @@
 # Comece aqui: CRM IA Club
 
 > ## ⚠️ Em revisão: não instale esta versão
-> **Atualizado em 02/12/2026.** O código desta página é de julho de 2026 e não deve ser usado em novas instalações. Faltam correções de segurança, e o instalador antigo podia combinar um banco de julho com um aplicativo mais novo. Estamos preparando e testando uma versão atualizada, com a **API oficial do WhatsApp** como caminho recomendado.
+> **Atualizado em 02/12/2026.** O código desta página é de julho de 2026 e não deve ser usado em novas instalações. Faltam correções de segurança, e o instalador antigo podia combinar um banco de julho com um aplicativo mais novo. Uma versão atualizada do projeto original, com a **API oficial do WhatsApp**, já passou no [teste local](RESULTADO-DO-TESTE.md), feito com dados fictícios e uma Meta simulada. **Ela ainda não foi liberada:** faltam os testes com uma conta real da Meta e em um servidor.
+>
+> **Tem um prompt ou guia antigo, inclusive da biblioteca do IA Club? Não use.** Os guias que pedem QR code, WAHA ou dados reais estão desatualizados.
 >
 > Enquanto isso, use este guia para escolher o CRM certo para o seu momento.
 
@@ -43,12 +45,14 @@ Não publique senhas, chaves, conversas ou dados de clientes em issues, grupos o
 5. Importe primeiro cinco contatos e confira os campos. Só depois importe o restante.
 6. Toda oportunidade aberta precisa de **próximo passo, data e responsável**.
 
+Veja também o [guia da HubSpot](GUIA-HUBSPOT.md), com um teste de uma semana.
+
 **HubSpot e WhatsApp:** a [integração nativa](https://knowledge.hubspot.com/inbox/connect-whatsapp-to-the-conversations-inbox) exige Marketing Hub ou Service Hub, no plano Professional ou Enterprise. No gratuito, continue atendendo pelo WhatsApp Business e registre um resumo e a próxima tarefa na HubSpot.
 
 **HubSpot e IA:** há conectores para [Claude](https://www.hubspot.com/claude/connector) e [ChatGPT](https://www.hubspot.com/chatgpt). Comece só pela leitura, com dados fictícios, e confira os recursos da sua conta. Aprove cada alteração antes que ela seja feita.
 
 ## Opção 2: CRM instalável com a API oficial
-**Ainda não instale pelo IA Club.** Quando a nova versão for liberada, você vai precisar de:
+Veja o [guia da API oficial](GUIA-API-OFICIAL.md) para preparar as contas. **Ainda não instale pelo IA Club.** Quando a nova versão for liberada, você vai precisar de:
 - uma pessoa técnica responsável;
 - um servidor, um domínio com HTTPS e um banco de dados;
 - uma conta empresarial, um aplicativo e um número na plataforma do WhatsApp da Meta;
@@ -76,7 +80,8 @@ Nem todo QR code é não oficial. Pergunte ao fornecedor: **"Vocês usam a Whats
 
 ## Antes da nova versão ser liberada
 - [ ] Aplicativo, serviços e banco na mesma versão publicada, sem usar `latest`
-- [ ] Instalação limpa testada com dados fictícios
+- [x] Aplicativo, worker e banco da versão 1.130.0 testados localmente com dados fictícios e uma Meta simulada
+- [ ] Instalação limpa em um servidor
 - [ ] API oficial testada com uma conta real da Meta
 - [ ] Acessos, pedido para parar, backup e restauração testados
 - [ ] Atualização e migração testadas
