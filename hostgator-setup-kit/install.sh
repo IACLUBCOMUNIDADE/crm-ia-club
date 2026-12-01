@@ -11,6 +11,12 @@
 #
 set -euo pipefail
 
+# IA Club, 02/12/2026: versão de julho bloqueada para novas instalações.
+# O kit antigo combinava o banco daquela versão com a imagem móvel `latest`.
+printf '%s\n' "CRM IA Club em revisão: não instale esta versão." \
+  "Nada foi instalado. Leia o COMECE-AQUI.md para escolher uma opção." >&2
+exit 1
+
 # Diretório onde este script (e _common.sh, seu irmão) vivem — capturado ANTES
 # de qualquer 'cd' (step 2 pode entrar num repo clonado à parte).
 KIT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"

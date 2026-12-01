@@ -7,6 +7,12 @@
 # Flags:
 #   --force        atualiza mesmo se o git disser que já está na última versão
 #   --skip-backup  pula o backup automático (não recomendado)
+
+# IA Club, 02/12/2026: atualização bloqueada até o roteiro de migração ser testado.
+printf '%s\n' "CRM IA Club em revisão: a atualização está bloqueada." \
+  "Nada foi alterado. Leia a seção 'Já instalou?' do COMECE-AQUI.md." >&2
+exit 1
+
 source "$(dirname "$0")/_common.sh"
 enter_project
 

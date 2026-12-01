@@ -4,6 +4,7 @@
  * está no .env.local. Cursor em .hubspot-sync-cursor (gitignored) evita duplicar.
  * Token: HubSpot → Settings → Integrations → Private Apps → criar app com
  * escopo crm.objects.contacts.read → colar o token no .env.local.
+ * CRM_CAPTURE_URL: endereço secreto da fonte de captação. Guarde só no .env.local.
  * Run: npx tsx scripts/sync-hubspot.ts
  */
 import * as fs from "node:fs";
@@ -17,12 +18,16 @@ for (const line of envFile.split("\n")) {
 }
 
 const TOKEN = env.HUBSPOT_PRIVATE_TOKEN;
-const CAPTURE_URL = "http://localhost:3000/api/v1/webhooks/in/xF7HBWl14BrhJOcrz2rDWeC68Q8B8oce";
+const CAPTURE_URL = env.CRM_CAPTURE_URL;
 const CURSOR_FILE = path.join(process.cwd(), ".hubspot-sync-cursor");
 
 if (!TOKEN) {
   console.log("HUBSPOT_PRIVATE_TOKEN ausente no .env.local — sync pulado.");
   process.exit(0);
+}
+if (!CAPTURE_URL) {
+  console.error("CRM_CAPTURE_URL ausente no .env.local — sync interrompido.");
+  process.exit(1);
 }
 
 async function main() {
@@ -52,7 +57,7 @@ async function main() {
   for (const c of data.results) {
     const p = c.properties;
     const nome = [p.firstname, p.lastname].filter(Boolean).join(" ") || p.email || `Contato ${c.id}`;
-    const r = await fetch(CAPTURE_URL, {
+    const r = await fetch(CAPTURE_URL!, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

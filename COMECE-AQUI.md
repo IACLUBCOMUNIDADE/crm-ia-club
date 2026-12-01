@@ -1,116 +1,90 @@
-# Comece aqui — CRM IA Club
+# Comece aqui: CRM IA Club
 
-Este é o CRM que eu indico e uso com os alunos da Mentoria. Não é teoria: é um sistema
-completo de vendas pelo WhatsApp, com Kanban, automações e agente de IA — rodando no
-seu próprio servidor, com os seus dados sob o seu controle.
+> ## ⚠️ Em revisão: não instale esta versão
+> **Atualizado em 02/12/2026.** O código desta página é de julho de 2026 e não deve ser usado em novas instalações. Faltam correções de segurança, e o instalador antigo podia combinar um banco de julho com um aplicativo mais novo. Estamos preparando e testando uma versão atualizada, com a **API oficial do WhatsApp** como caminho recomendado.
+>
+> Enquanto isso, use este guia para escolher o CRM certo para o seu momento.
 
-Sem mensalidade de software. Sem funcionalidade travada. Você paga só a infraestrutura.
+## Já instalou?
+1. **Não rode o `update.sh` nem baixe novas imagens** desta versão.
+2. Peça a uma pessoa técnica para fazer um backup completo e **testar a restauração em outro ambiente**.
+3. Se o sistema atende mais de uma empresa, ou se outras pessoas têm acesso, **suspenda o uso com dados reais até a revisão**.
+4. Peça para revisar os acessos, trocar os segredos internos e conferir se eles aparecem nos registros do servidor. **Não troque as chaves de criptografia sem um plano**: isso pode deixar dados salvos ilegíveis.
+5. Se o WhatsApp foi conectado por QR code não oficial, avalie desconectá-lo. Planeje a mudança antes, para não perder atendimentos.
+6. Aguarde as instruções de migração. **Não instale outra versão por cima.**
 
-> Construído sobre o [DeskcommCRM](https://github.com/melgarafael/DeskcommCRM),
-> projeto open source brasileiro (licença MIT). Esta versão é a curadoria IA Club:
-> o caminho de instalação que eu testei, com as configurações que eu recomendo.
+Não publique senhas, chaves, conversas ou dados de clientes em issues, grupos ou comunidades.
 
----
+## Qual CRM faz sentido para você?
+| | CRM pronto (ex.: HubSpot) | CRM instalável (ex.: DeskcommCRM) | Planilha |
+|---|---|---|---|
+| **Para quem** | A maioria de quem está começando | Quem tem um processo definido e suporte técnico | Quem ainda está validando a oferta |
+| **Para começar** | Criar a conta e configurar | Servidor, domínio, banco de dados e configuração | Abrir e preencher |
+| **Quem mantém o sistema** | O fornecedor. Você cuida dos acessos e dos dados | Você ou a pessoa técnica que você contratar | Você |
+| **Vantagens** | Começo rápido e menos manutenção | Mais controle e personalização | Simples |
+| **Limites** | Recursos e custos dependem do plano | Segurança, backup e atualizações são sua responsabilidade | Mais trabalho manual |
+| **Custo** | Plano gratuito com limites e planos pagos | A licença é gratuita. Servidor, banco, IA, mensagens e suporte podem ser pagos | Baixo |
+| **WhatsApp** | Depende do plano | Prefira a API oficial. Exige conta na Meta e configuração | Registro manual |
 
-## O que você vai ter no final
+**Escolha a planilha** se você ainda está validando o que vende.
+**Escolha um CRM pronto** se quer organizar contatos, propostas e tarefas sem cuidar de um sistema.
+**Avalie um CRM instalável** só se responder **sim** a estas cinco perguntas:
+1. Uso um processo de vendas definido?
+2. Sei o que a ferramenta pronta não resolve?
+3. Há uma pessoa técnica responsável por segurança e atualizações?
+4. O backup será restaurado em um teste?
+5. Consigo exportar meus dados e voltar para outra ferramenta?
 
-- **Caixa de entrada do WhatsApp** — todos os atendimentos num lugar só, em tempo real.
-- **Kanban de vendas** — seu funil visual: arrasta o card, fecha o negócio.
-- **Agente de IA** — atende, qualifica e move leads sozinho. Passa pra você quando precisa.
-- **Automações** — chegou lead do formulário → tag → mensagem de boas-vindas. Sem código.
-- **Captação de leads** — conecta landing page, formulário ou Zapier direto no funil.
+## Opção 1: começar com a HubSpot
+1. Crie a conta em [hubspot.com/products/crm](https://www.hubspot.com/products/crm). Não confunda o plano gratuito com um teste pago.
+2. Ative a verificação em duas etapas. Cada pessoa deve ter o próprio acesso.
+3. Defina etapas simples, como: Interesse confirmado → Conversa marcada → Proposta enviada → Em decisão → Ganha ou Perdida. Se a conta não permitir mudar as etapas, use as existentes e anote o significado de cada uma.
+4. Crie um contato fictício, um negócio e uma tarefa com data. Teste uma venda ganha e uma perdida.
+5. Importe primeiro cinco contatos e confira os campos. Só depois importe o restante.
+6. Toda oportunidade aberta precisa de **próximo passo, data e responsável**.
 
-## O que você precisa (e quanto custa)
+**HubSpot e WhatsApp:** a [integração nativa](https://knowledge.hubspot.com/inbox/connect-whatsapp-to-the-conversations-inbox) exige Marketing Hub ou Service Hub, no plano Professional ou Enterprise. No gratuito, continue atendendo pelo WhatsApp Business e registre um resumo e a próxima tarefa na HubSpot.
 
-| Item | Custo | Pra quê |
-|---|---|---|
-| VPS (servidor virtual) | a partir de ~R$ 40/mês | Onde o CRM roda. Datacenter no Brasil |
-| Conta Supabase | grátis pra começar | Banco de dados e login |
-| WAHA Plus | US$ 19/mês | Conexão com o WhatsApp |
-| Chave de IA (Anthropic) | por uso | O cérebro do agente de IA |
+**HubSpot e IA:** há conectores para [Claude](https://www.hubspot.com/claude/connector) e [ChatGPT](https://www.hubspot.com/chatgpt). Comece só pela leitura, com dados fictícios, e confira os recursos da sua conta. Aprove cada alteração antes que ela seja feita.
 
-Total realista pra começar: **~R$ 150–200/mês**. Compare com o plano de qualquer
-CRM fechado com IA e WhatsApp — e aqui os dados são seus.
+## Opção 2: CRM instalável com a API oficial
+**Ainda não instale pelo IA Club.** Quando a nova versão for liberada, você vai precisar de:
+- uma pessoa técnica responsável;
+- um servidor, um domínio com HTTPS e um banco de dados;
+- uma conta empresarial, um aplicativo e um número na plataforma do WhatsApp da Meta;
+- uma forma de pagamento para as mensagens cobradas;
+- uma chave de IA, só se for usar o agente.
 
-## Antes de decidir: leia isto sobre o WhatsApp
+### O que muda com a API oficial
+- **Ela evita o risco de conectar um app não oficial, mas não garante que a conta nunca será bloqueada.** A conta ainda pode ser limitada ou bloqueada se descumprir as [regras do WhatsApp](https://whatsappbusiness.com/policy/).
+- Fale apenas com quem forneceu o contato e aceitou receber mensagens. Respeite os pedidos para parar.
+- A janela de atendimento dura 24 horas a partir da última mensagem do cliente. Fora dela, em geral é preciso usar um modelo aprovado.
+- Se usar automação, ofereça um caminho claro para falar com uma pessoa.
+- A cobrança é **por mensagem**. Desde 01/10/2026, cada número tem 1.000 mensagens de serviço gratuitas por mês. Depois há cobrança, e os modelos têm outras regras. Sem forma de pagamento, as mensagens de serviço deixam de ser entregues após a franquia. Confira a [página de preços da Meta](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing).
+- Para usar o mesmo número no app WhatsApp Business e na API, é preciso ter acesso à [coexistência](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users), feita por um parceiro habilitado. Alguns recursos mudam, e os grupos do app não aparecem na API. **Não conecte seu número principal sem confirmar isso.**
+- A [API de grupos](https://developers.facebook.com/documentation/business-messaging/whatsapp/groups) tem requisitos e limites próprios.
 
-A conexão de WhatsApp deste CRM usa uma tecnologia não-oficial (a mesma categoria
-usada pela maioria das ferramentas de atendimento no Brasil). Funciona bem, mas
-**existe risco real de banimento do número** se o uso fugir de um padrão humano.
-O sistema já vem com proteções (ritmo de envio, janela de horário, detecção de "pare"),
-e mesmo assim a regra é:
+### QR code não oficial
+**Não recomendamos no número do seu negócio.** O WhatsApp informa que [apps não oficiais violam os Termos](https://faq.whatsapp.com/1217634902127718) e podem causar bloqueio temporário ou definitivo. Outro número protege o principal, mas também pode ser bloqueado. Enviar devagar ou "aquecer" o número não elimina o risco.
 
-1. **Use um número dedicado ao CRM** — nunca o seu número pessoal.
-2. Aqueça o número: comece devagar, aumente o volume aos poucos.
-3. Responda quem te chamou. Disparo em massa frio é o caminho mais rápido pro ban.
+Nem todo QR code é não oficial. Pergunte ao fornecedor: **"Vocês usam a WhatsApp Business Platform, da Meta?"** Peça a resposta por escrito.
 
-Existe a API oficial do WhatsApp (da própria Meta), sem risco de banimento — mas ela
-cobra por conversa, exige aprovação de modelos de mensagem e não está integrada a
-este CRM hoje. A arquitetura do projeto já prevê essa troca no futuro. Enquanto isso:
-número dedicado e uso responsável.
+## Privacidade e dados sensíveis
+- Colete só o necessário e defina quem pode acessar, por quanto tempo os dados ficam guardados e como atender pedidos de correção ou exclusão.
+- **Um servidor no Brasil não garante que todos os dados fiquem no país.** Banco, IA, mensagens e relatórios de erro podem usar outros fornecedores. Busque orientação jurídica para o seu caso.
+- **Não guarde exames, sintomas, prontuários ou outros dados clínicos neste CRM.** Esse uso exige uma solução e uma avaliação especializadas.
 
-## Instalação
+## Antes da nova versão ser liberada
+- [ ] Aplicativo, serviços e banco na mesma versão publicada, sem usar `latest`
+- [ ] Instalação limpa testada com dados fictícios
+- [ ] API oficial testada com uma conta real da Meta
+- [ ] Acessos, pedido para parar, backup e restauração testados
+- [ ] Atualização e migração testadas
+- [ ] Revisão técnica independente
 
-### Etapa 1 — Criar as contas (30 min, grátis)
+## Créditos e suporte
+Baseado no [DeskcommCRM](https://github.com/melgarafael/DeskcommCRM), criado por Rafael Melga e mantido com a comunidade, sob [licença MIT](LICENSE). Este repositório é uma adaptação do IA Club, e não a versão oficial do projeto.
 
-1. **Supabase** — crie conta em [supabase.com](https://supabase.com), crie um projeto
-   e guarde as 3 chaves (o guia técnico em `docs/SETUP.md` mostra onde ficam).
-2. **Anthropic** — crie conta em [console.anthropic.com](https://console.anthropic.com)
-   e gere uma chave de API.
-3. **WAHA Plus** — assine em [waha.devlikeapro.com](https://waha.devlikeapro.com).
-
-### Etapa 2 — Contratar a VPS e instalar (1 comando)
-
-Contrate uma VPS com Ubuntu (4 GB de RAM, datacenter Brasil). Depois, conectada na VPS:
-
-```bash
-git clone https://github.com/IACLUBCOMUNIDADE/crm-ia-club.git crm && cd crm && bash hostgator-setup-kit/install.sh
-```
-
-O instalador pergunta o que precisa (domínio, chaves que você criou na Etapa 1),
-cria o banco, sobe o CRM e te ajuda a conectar o WhatsApp escaneando um QR code.
-
-### Etapa 3 — Configurar o seu negócio (15 min)
-
-1. Entre no CRM, crie sua conta de administrador.
-2. Monte seu funil no Kanban com o vocabulário do seu nicho.
-3. Crie o agente de IA e alimente a base de conhecimento com as perguntas
-   que seus clientes mais fazem.
-4. Ligue as automações — elas nascem pausadas até você revisar e ativar.
-
-## Configurações que eu recomendo (IA Club)
-
-No arquivo `.env` da sua instalação:
-
-```bash
-# Seus erros técnicos ficam só com você (por padrão iriam pro servidor do autor do projeto)
-SENTRY_DSN=off
-
-# A marca do SEU negócio na tela, sem mexer em código
-APP_NAME=Sua Empresa
-APP_LOGO_URL=https://link-do-seu-logo.png
-```
-
-## Um aviso sério sobre dados (LGPD)
-
-O CRM roda no seu servidor — isso significa que **você é o controlador** dos dados
-dos seus clientes, com as responsabilidades legais disso. O lado bom: com o servidor
-no Brasil, você não faz transferência internacional de dados, o que simplifica sua
-conformidade. O sistema já traz exportação, anonimização e trilha de auditoria prontas.
-
-## Precisa de ajuda?
-
-- **Alunos da Mentoria IA Club**: traga na sessão ao vivo ou poste no Discord da comunidade.
-- Documentação técnica completa: [`docs/SETUP.md`](docs/SETUP.md) (passo a passo de cada chave).
-- Problemas do produto em si: [issues do projeto original](https://github.com/melgarafael/DeskcommCRM/issues).
-
----
-
-## Créditos
-
-Este repositório é uma distribuição do [DeskcommCRM](https://github.com/melgarafael/DeskcommCRM),
-criado por Rafael Melga e mantido pela comunidade, sob licença MIT. O mérito da
-engenharia é dele e da comunidade do projeto. A curadoria, o caminho de instalação
-e as recomendações desta versão são do IA Club — Allessandra Sinisgalli.
+Alunos podem tirar dúvidas nos canais do IA Club. Para vulnerabilidades do projeto original, use o [relato privado](https://github.com/melgarafael/DeskcommCRM/security/advisories/new). Não abra uma issue pública.
 
 *Não ensino teoria — construo junto com você.*

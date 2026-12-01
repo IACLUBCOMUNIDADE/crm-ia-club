@@ -16,8 +16,11 @@ for (const line of envFile.split("\n")) {
   if (m) env[m[1]!] = m[2]!.replace(/^"(.*)"$/, "$1");
 }
 
-const ORG_ID = "a444e4cb-b0c1-456c-821a-d15f74f9140d";
-const SKILLS_DIR = "/Users/allessandracastrodesinisgalli/Desktop/alle-ai-empresa/.claude/skills";
+const ORG_ID = env.IACLUB_ORG_ID ?? "";
+const SKILLS_DIR = env.IACLUB_SKILLS_DIR ?? "";
+if (!ORG_ID || !SKILLS_DIR) {
+  throw new Error("Defina IACLUB_ORG_ID e IACLUB_SKILLS_DIR no .env.local.");
+}
 
 function readSkillBody(dir: string): { description: string; body: string } {
   const raw = fs.readFileSync(path.join(SKILLS_DIR, dir, "SKILL.md"), "utf8");

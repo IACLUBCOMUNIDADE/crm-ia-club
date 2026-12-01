@@ -1,3 +1,8 @@
+> ## ⚠️ CRM IA Club em revisão: não instale esta versão
+> **02/12/2026.** Este código é de julho de 2026 e não tem as correções de segurança mais recentes. **Não siga as instruções de instalação ou atualização abaixo.** Se você já instalou ou quer escolher um CRM, leia o [**COMECE-AQUI.md**](COMECE-AQUI.md). O restante desta página é a documentação original de julho, mantida como referência.
+>
+> **Do not install or update this July 2026 version.** It is under security review. / **No instale ni actualice esta versión de julio de 2026.** Está en revisión de seguridad.
+
 <div align="center">
 
 🇧🇷 Português · [🇺🇸 English](README.md) · [🇪🇸 Español](README.es.md)

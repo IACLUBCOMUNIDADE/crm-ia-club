@@ -1,48 +1,23 @@
-# CRM com IA — Guia do Mentorado (Aceleração IA Club)
+# Guia da aula: escolha o seu CRM
 
-Você vai sair desta sessão com um CRM funcionando, recebendo WhatsApp e
-respondendo com IA. É o mesmo sistema que a Allessandra usa. Depois, vamos
-falar de quanto isso vale.
+> **⚠️ Não instale a versão atual do CRM IA Club. Ela está em revisão desde 02/12/2026.** Leia o [COMECE-AQUI.md](COMECE-AQUI.md).
 
-## O que fazer, na ordem
+## O que fazer agora
+1. Escreva as etapas da sua venda e o próximo passo de cada uma.
+2. Compare planilha, CRM pronto e CRM instalável no [COMECE-AQUI.md](COMECE-AQUI.md).
+3. Use o [prompt de decisão](PROMPT-CLAUDE-CODE.md) para comparar as opções. Ele não instala nada.
+4. Teste a opção escolhida com dados fictícios.
+5. Só depois importe cinco contatos reais, se houver motivo para usá-los, e confira os campos.
 
-1. **Baixe este repositório** (o link está no material da mentoria).
-2. **Abra o Claude Code** na pasta do repositório.
-3. **Cole o prompt pronto** que está em [PROMPT-CLAUDE-CODE.md](PROMPT-CLAUDE-CODE.md)
-   — copie o bloco de código inteiro, cole no Claude Code e aperte Enter.
-4. A IA vai trabalhar sozinha e só vai te interromper quando precisar de algo
-   que só você pode fazer: seu email, seu nicho, sua chave de IA, escanear o
-   QR do WhatsApp. Responda e deixe ela continuar.
-5. Em 30–60 minutos você tem o CRM rodando no seu computador, com o SEU
-   funil e um agente de IA no SEU tom, para testar com dados reais.
-6. Gostou do teste? O próximo passo é o deploy numa VPS (roda 24h, não
-   depende do seu computador ligado) — isso é aula separada.
+## Antes de escolher
+- [ ] Sei quem vai usar e quem vai cuidar da ferramenta.
+- [ ] Sei quais dados preciso guardar e quais não devem entrar.
+- [ ] Conferi preços e limites na página oficial.
+- [ ] Sei como a ferramenta se conecta ao WhatsApp.
+- [ ] Sei exportar meus dados.
+- [ ] No CRM instalável, há uma pessoa técnica responsável pela segurança, pelo backup e pelas atualizações.
 
-## Quanto vale isso (para você cobrar de clientes)
+## Se você presta serviços
+**Não instale esta versão para clientes.** A licença MIT permite usar, modificar e vender o software, mas exige manter o aviso de direitos autorais e a licença. Ela não oferece garantia nem substitui o contrato, a segurança, o suporte e as responsabilidades com os dados.
 
-Se você presta serviço (agência, consultoria, freelancer de marketing/tech),
-pode instalar este CRM para os SEUS clientes e cobrar por isso. A licença
-(MIT) permite explicitamente — sem royalty, sem pedir permissão.
-
-| O que você entrega | Faixa de preço sugerida (mercado BR, 2026) |
-|---|---|
-| Setup completo (VPS + CRM + WhatsApp conectado) | R$ 800 – R$ 2.500 (pagamento único) |
-| Setup + funil e automações do nicho do cliente | R$ 1.500 – R$ 4.000 |
-| Setup + agente de IA treinado com o conteúdo do cliente | + R$ 500 – R$ 1.500 |
-| Manutenção mensal (atualizações, suporte, ajustes) | R$ 200 – R$ 600/mês |
-| White-label para revenda (você atende vários clientes) | negocie um pacote fixo por cliente instalado |
-
-**Como justificar o preço:** compare com o que o cliente pagaria de mensalidade
-em um CRM fechado com IA e WhatsApp (Kommo, Octadesk e similares somam
-facilmente R$ 300–800/mês por usuário). Aqui ele paga uma vez pela instalação
-e só a infraestrutura depois (~R$ 150–250/mês) — o retorno se paga em poucos
-meses, e os dados ficam com o cliente dele, não com uma plataforma terceira.
-
-**Regra de ouro ao vender:** nunca prometa "zero risco de banimento" do
-WhatsApp — seja honesto sobre a conexão não-oficial (veja o aviso em
-[COMECE-AQUI.md](COMECE-AQUI.md)). Transparência aqui fecha venda com quem
-já foi enganado por outras ferramentas.
-
-## Dúvidas
-
-Traga na sessão ao vivo da mentoria (terça/quinta) ou no Discord do IA Club.
+Calcule o seu preço com base no trabalho, no suporte e nos custos reais. Este guia não sugere valores. Não prometa que um número nunca será bloqueado, nem mesmo com a API oficial.
